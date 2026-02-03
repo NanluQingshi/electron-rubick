@@ -2,10 +2,10 @@
  * @Author: NanluQingshi
  * @Date: 2026-01-30 18:31:14
  * @LastEditors: NanluQingshi
- * @LastEditTime: 2026-01-31 16:36:41
+ * @LastEditTime: 2026-01-31 23:16:41
  * @Description:
  */
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, WebContentsView } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
@@ -42,9 +42,29 @@ app.whenReady().then(() => {
       ...(process.platform === 'linux' ? { icon } : {}),
       webPreferences: {
         preload: join(__dirname, '../preload/index.js'),
-        sandbox: false
+        sandbox: false,
+        webviewTag: true
       }
     })
+
+    // 实现插件的方式3：BrowserView（已被废弃，官方推荐用 WebContentsView）
+    const view = new WebContentsView()
+    mainWindow.contentView.addChildView(view)
+
+    function updateWebContentsViewBounds() {
+      const { width, height } = mainWindow.getBounds()
+      // 全屏显示
+      view.setBounds({ x: 0, y: 40, width, height })
+    }
+
+    // 初始设置边界
+    updateWebContentsViewBounds()
+
+    // 监听窗口大小变化
+    mainWindow.on('resize', updateWebContentsViewBounds)
+
+    // 加载 url
+    view.webContents.loadURL('https://juejin.cn')
 
     mainWindow.on('ready-to-show', () => {
       mainWindow.show()

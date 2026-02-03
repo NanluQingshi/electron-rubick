@@ -2,7 +2,7 @@
  * @Author: NanluQingshi
  * @Date: 2026-01-30 18:31:14
  * @LastEditors: NanluQingshi
- * @LastEditTime: 2026-01-31 16:43:15
+ * @LastEditTime: 2026-01-31 22:36:07
  * @Description: 系统菜单
 -->
 <template>
@@ -22,6 +22,12 @@
       </div>
     </div>
   </div>
+
+  <!-- 实现插件的方式1： webview -->
+  <!-- <webview class="webview" src="https://www.baidu.com"></webview> -->
+
+  <!-- 实现插件的方式2： iframe，需要将 index.html 中的 meta 标签给去除 -->
+  <!-- <iframe class="webview" src="https://www.baidu.com"></iframe> -->
 </template>
 
 <script setup>
@@ -186,5 +192,10 @@ body {
 .window-handle .close:hover {
   background-color: #e53935 !important;
   background-image: url('./assets/close-hover.svg') !important;
+}
+
+.webview {
+  width: 100%;
+  height: calc(100vh - 40px);
 }
 </style>
